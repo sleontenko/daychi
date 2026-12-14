@@ -185,17 +185,21 @@ class WebWikiBoundary:
         if wiki_host and path == '/':
             return await RedirectResponse('/wiki', status_code=307,
                                            headers={'Cache-Control': 'no-store'})(scope, receive, send)
-        if method in ('GET', 'HEAD') and path in ('/wiki', '/wiki/graph'):
+        if method in ('GET', 'HEAD') and path in ('/wiki', '/wiki/graph', '/wiki/video'):
             if not wiki_host:
                 query = scope.get('query_string', b'').decode('latin-1')
                 destination = 'https://' + self.profile.wiki_host + path + ('?' + query if query else '')
                 # Browser fragments inherit across this fixed-origin redirect.
                 return await RedirectResponse(destination, status_code=307,
                                                headers={'Cache-Control': 'no-store'})(scope, receive, send)
-            page = Path(__file__).with_name('wiki_graph_web') / 'index.html'
+            video = path == '/wiki/video'
+            page = Path(__file__).with_name('video_web' if video else 'wiki_graph_web') / 'index.html'
             html = page.read_text(encoding='utf-8').replace('<body>', f'<body data-cabinet-web="1" data-cabinet-profile="{self.profile.name}">')
             html = html.replace('href="/"', 'href="https://app.xuanxue.su/"')
-            from .wiki_graph import PAGE_HEADERS
+            if video:
+                from .video_library import PAGE_HEADERS
+            else:
+                from .wiki_graph import PAGE_HEADERS
             return await HTMLResponse(html, headers={**PAGE_HEADERS, 'Cache-Control': 'no-store'})(scope, receive, send)
 
         async def scoped_send(message):

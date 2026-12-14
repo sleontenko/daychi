@@ -24,6 +24,8 @@ COPY practice_api/retention.py /app/practice_api/retention.py
 COPY practice_api/public_pages.py /app/practice_api/public_pages.py
 COPY practice_api/public_pages /app/practice_api/public_pages
 COPY practice_api/wiki_graph_web /app/practice_api/wiki_graph_web
+COPY practice_api/video_library.py /app/practice_api/video_library.py
+COPY practice_api/video_web /app/practice_api/video_web
 COPY scripts/daychee-invite.py /app/scripts/daychee-invite.py
 COPY deploy/daychee/run.py /app/run.py
 EXPOSE 8080

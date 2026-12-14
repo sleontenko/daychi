@@ -21,6 +21,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from .wiki_graph import mount_wiki_graph
+from .video_library import mount_video_library
 from .public_wiki import mount_public_wiki, public_article, public_material
 from .wiki_content import ContentStore
 from .wiki_semantics import SemanticStore, mount_semantic_reads
@@ -239,6 +240,7 @@ def create_wiki_app(settings=None, access_authorizer=None):
     mount_article_reads(app, public_article_catalog, articles, prefix='/api/public/wiki', project=public_article)
     mount_public_wiki(app, load, content, enabled=os.getenv('DAYCHEE_PUBLIC_WIKI_ENABLED') == '1', semantic=semantic, article_store=articles)
     mount_wiki_graph(app, load, authorize)
+    mount_video_library(app, load, authorize)
     return app
 
 

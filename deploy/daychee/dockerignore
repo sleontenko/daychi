@@ -51,3 +51,6 @@
 !practice_api/public_pages/**
 !scripts/daychee-restore-access.py
 !practice_api/web_wiki_session.py
+!practice_api/video_library.py
+!practice_api/video_web/
+!practice_api/video_web/**

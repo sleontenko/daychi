@@ -35,6 +35,11 @@ python -m uvicorn practice_api.daychee_app:app --host 127.0.0.1 --port 8768 --no
 `practice_api/wiki_graph_web/`; сервер запускается без Node.js.
 При изменении исходников обновляйте bundle.
 
+Видеотека `/wiki/video` — обычные ES-модули в `practice_api/video_web/` без сборки;
+сервер — `practice_api/video_library.py`. Ступени и плейлисты подключаются закрытым файлом
+`VIDEO_LIBRARY` по [контракту](contracts/video-library-v1.md). Тесты клиента:
+`node --test tests/video_web/*.test.mjs`.
+
 Конфигурация Railway/Docker — `deploy/daychee/`.
 `scripts/daychee-stage.py` собирает allowlist-каталог без данных и секретов.
 Текущие in-memory лимиты и сессии требуют одного worker; масштабирование
